@@ -49,8 +49,8 @@ export function PostPage({ entry }: { entry: Entry }) {
     "@type": "BlogPosting",
     headline: entry.title,
     description: entry.seo.description,
-    datePublished: entry.date,
-    dateModified: entry.modified,
+    datePublished: withDubaiTz(entry.date),
+    dateModified: withDubaiTz(entry.modified),
     image: entry.featured ? `${clinic.url}${entry.featured}` : undefined,
     url: `${clinic.url}${encodeURI(entry.path)}`,
     // the page itself, reviewed by Dr. Hasan (shown under the title)
@@ -70,6 +70,12 @@ export function PostPage({ entry }: { entry: Entry }) {
       <BlogGrid posts={related} keepReading />
     </>
   );
+}
+
+/** Post dates are Dubai local time without a zone; Google wants one in the schema. */
+function withDubaiTz(date?: string) {
+  if (!date) return undefined;
+  return /T\d{2}:\d{2}(:\d{2})?$/.test(date) ? `${date}+04:00` : date;
 }
 
 /** FAQ markup from the article's own question headings (nothing is added on screen). */
