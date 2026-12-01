@@ -11,7 +11,8 @@ export const clinic = {
   email: "d.hasan.m@hotmail.com",
   address: "Al Garhoud, Ithraa Tower, Office 802, Dubai",
   hours: "Saturday – Thursday, 11:00 AM – 8:00 PM",
-  whatsapp: "https://wa.me/971554971986",
+  // Clinic WhatsApp (Brightway What's App), Osama 2026-12-01
+  whatsapp: "https://wa.me/971544997709",
   geo: { lat: 25.244243, lng: 55.339719 },
   mapEmbed:
     "https://www.google.com/maps?q=Bright%20way%20dental%20clinic%2C%20Ithraa%20Tower%2C%20Garhoud%2C%20Dubai&z=16&output=embed",
