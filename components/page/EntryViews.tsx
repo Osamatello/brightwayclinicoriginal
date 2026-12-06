@@ -13,7 +13,7 @@ import TreatmentHero from "@/components/treatment/TreatmentHero";
 import TreatmentBody from "@/components/treatment/TreatmentBody";
 import MoreTreatments from "@/components/treatment/MoreTreatments";
 import TreatmentCta from "@/components/treatment/TreatmentCta";
-import { heroImages, hideOldImages, moreTreatments, treatmentFigures } from "@/content/treatments";
+import { heroImages, hideOldImages, moreTreatments, postTreatment, treatmentFigures } from "@/content/treatments";
 
 /** A treatment page. `enPath` is the English address, which all the page's photos and links are keyed by. */
 export function ServicePage({ entry, enPath }: { entry: Entry; enPath: string }) {
@@ -42,7 +42,16 @@ export function ServicePage({ entry, enPath }: { entry: Entry; enPath: string })
 }
 
 export function PostPage({ entry }: { entry: Entry }) {
-  const related = postsEn().filter((p) => p.id !== entry.id).slice(0, 3);
+  // The treatment this article is about: its page is linked first under the article, and its articles come first in "Keep reading"
+  const topicOf = (path: string) => postTreatment[decodeURI(path)] ?? postTreatment[enPathOf(path) ?? ""];
+  const topic = topicOf(entry.path);
+  const others = postsEn().filter((p) => p.id !== entry.id);
+  const sameTopic = (p: Entry) => (topic && topicOf(p.path) === topic ? 0 : 1);
+  const related = [...others].sort((a, b) => sameTopic(a) - sameTopic(b)).slice(0, 3);
+  const treatments = (topic ? [topic, ...(moreTreatments[topic] ?? [])] : serviceCards.map((s) => s.href))
+    .slice(0, 4)
+    .map((href) => serviceCards.find((s) => s.href === href))
+    .filter((s) => s !== undefined);
   const sources = articleSources[getLang() === "ar" ? (enPathOf(entry.path) ?? "") : entry.path] ?? arabicOnlySources[decodeURI(entry.path)] ?? [];
   const schema = {
     "@context": "https://schema.org",
@@ -67,6 +76,7 @@ export function PostPage({ entry }: { entry: Entry }) {
       <FaqSchema html={entry.html} />
       <PostHero title={entry.title} meta={`${formatDate(entry.date)} · ${readingMinutes(entry.html)} ${t("min read")}`} />
       <PostBody title={entry.title} html={entry.html} featured={entry.featured} sources={sources} />
+      <MoreTreatments services={treatments} total={serviceCards.length} />
       <BlogGrid posts={related} keepReading />
     </>
   );

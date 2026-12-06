@@ -20,7 +20,7 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.p
 n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');fbq('init','${META_PIXEL_ID}');fbq('track','PageView');}`;
 
-/** Loads the pixel once (PageView) and sends a PageView on every client-side page change, like the old full page loads did. Always on (Osama, 2026-11-04); the cookie notice tells visitors. */
+/** Loads the pixel once, after the page has loaded so it never slows the first paint on phones (2026-12-06) (PageView) and sends a PageView on every client-side page change, like the old full page loads did. Always on (Osama, 2026-11-04); the cookie notice tells visitors. */
 export default function MetaPixel() {
   const pathname = usePathname();
   const lastPath = useRef(pathname);
@@ -31,17 +31,17 @@ export default function MetaPixel() {
     window.fbq?.("track", "PageView");
   }, [pathname]);
 
-  return <Script id="meta-pixel" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: snippet }} />;
+  return <Script id="meta-pixel" strategy="lazyOnload" dangerouslySetInnerHTML={{ __html: snippet }} />;
 }
 
 /** Conversion events for a page (old site: Lead + CompleteRegistration on the landing-page thank-you pages). */
 export function PixelEvents({ events }: { events: string[] }) {
   useEffect(() => {
     let tries = 0;
-    // the pixel snippet loads after hydration, so wait for it (it never loads off the live domain)
+    // the pixel snippet loads once the page has loaded, so wait for it up to 30 s (it never loads off the live domain)
     const timer = setInterval(() => {
       if (window.fbq) events.forEach((e) => window.fbq?.("track", e));
-      if (window.fbq || ++tries > 25) clearInterval(timer);
+      if (window.fbq || ++tries > 150) clearInterval(timer);
     }, 200);
     return () => clearInterval(timer);
   }, [events]);

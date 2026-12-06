@@ -27,6 +27,52 @@ export const moreTreatments: Record<string, string[]> = {
   "/prosthodontics/": ["/dentalimplants-en/", "/veneer-en/", "/tooth-extraction/", "/cosmetic-dentistry/"],
 };
 
+// The treatment each blog article is about (article address, decoded): its page is linked first under the article
+// (internal links from articles to treatment pages, 2026-12-06), and articles on the same treatment come first in "Keep reading".
+export const postTreatment: Record<string, string> = {
+  "/can-smokers-get-dental-implants-learn-about-the-impact-of-smoking-on-implant-success-rate/": "/dentalimplants-en/",
+  "/dental-implants-and-dentures-which-option-is-right-for-you/": "/dentalimplants-en/",
+  "/understanding-the-use-of-porcelain-veneers-to-achieve-a-hollywood-smile/": "/veneer-en/",
+  "/everything-you-need-to-know-about-prosthodontics/": "/prosthodontics/",
+  "/how-to-brush-your-toddlers-teeth-the-right-way/": "/pediatric-dentistry/",
+  "/how-can-you-tell-if-that-tooth-pain-is-a-cavity/": "/root-canal-treatment/",
+  "/what-colour-lipstick-makes-your-teeth-look-whiter/": "/teeth-whitening/",
+  "/why-pediatric-dentistry-is-not-just-regular-dentistry/": "/pediatric-dentistry/",
+  "/maintaining-your-dental-implants-tips-for-long-term-success/": "/dentalimplants-en/",
+  "/advancements-in-endodontics-painless-root-canal-treatments-in-dubai/": "/root-canal-treatment/",
+  "/choosing-the-right-pediatric-dentist-in-dubai-what-parents-should-consider/": "/pediatric-dentistry/",
+  "/taking-care-clear-aligners-practical-steps/": "/orthodontics-en/",
+  "/best-dental-implant-materials-quality/": "/dentalimplants-en/",
+  "/how-digital-smile-design-can-transform-your-smile/": "/cosmetic-dentistry/",
+  "/3d-printed-dental-implantsrevolutionizing-dental-care/": "/dentalimplants-en/",
+  "/discover-the-essentials-of-digital-dental-implants/": "/dentalimplants-en/",
+  "/metal-braces-or-clear-aligners-which-is-best-for-your-needs/": "/orthodontics-en/",
+  "/dental-veneers-the-perfect-solution-for-a-perfect-smile/": "/veneer-en/",
+  "/temporomandibular-joint-tmj-pain-causes-symptoms-and-treatment/": "/oral-surgery/",
+  "/the-difference-between-traditional-metal-braces-and-clear-aligners/": "/orthodontics-en/",
+  "/digital-dental-implants-everything-you-need-to-know/": "/dentalimplants-en/",
+  "/teeth-whitening-dubai/": "/teeth-whitening/",
+  "/veneers-hollywood-smile-dubai/": "/veneer-en/",
+  "/dental-implants-cost-dubai/": "/dentalimplants-en/",
+  "/emergency-dentist-dubai/": "/root-canal-treatment/",
+  "/ar/كل-ما-تحتاج-لمعرفته-حول-تركيبات-الأسنا/": "/prosthodontics/",
+  "/ar/هل-يمكن-للمدخنين-زراعة-الأسنان؟-تعرّف/": "/dentalimplants-en/",
+  "/ar/فهم-استخدام-قشور-البورسلين-للحصول-على/": "/veneer-en/",
+  "/ar/زراعة-الأسنان-وأطقم-الأسنان-أيهما-الخ/": "/dentalimplants-en/",
+  "/ar/كيفتعرفأنألمأسنانكناتجعنتسوس؟/": "/root-canal-treatment/",
+  "/ar/لماذا-طب-أسنان-الأطفال-ليس-مجرد-طب-أسنا/": "/pediatric-dentistry/",
+  "/ar/كيفية-تنظيف-أسنان-طفلك-بالطريقة-الصحي/": "/pediatric-dentistry/",
+  "/ar/best-materials-used-in-dental-implants-to-ensure-quality/": "/dentalimplants-en/",
+  "/ar/clear-aligner-care-practical-steps/": "/orthodontics-en/",
+  "/ar/how-digital-smile-design-enhances-your-smile/": "/cosmetic-dentistry/",
+  "/ar/3d-printing-revolution-in-dentistry-dental-implants/": "/dentalimplants-en/",
+  "/ar/التقنيات-الرقمية-الحديثة-في-تبييض-الأ/": "/teeth-whitening/",
+  "/ar/فينير-الأسنان-الحل-الأمثل-لابتسامة-مث/": "/veneer-en/",
+  "/ar/آلام-المفصل-الفكي-الصدغي-الأسباب،-الأ/": "/oral-surgery/",
+  "/ar/difference-between-metal-braces-and-clear-aligners/": "/orthodontics-en/",
+  "/ar/الزراعة-الرقمية-للأسنان/": "/dentalimplants-en/",
+};
+
 export const treatmentFigures: Record<string, TreatmentFigure[]> = {
   "/dentalimplants-en/": [
     { after: "What Are Dental Implants?", afterAr: "ما هي زراعة الأسنان", src: "/images/treatments/dental-implants/implant-in-jaw.webp", alt: "Dental model showing a titanium implant anchored in the jawbone under a ceramic crown" },
