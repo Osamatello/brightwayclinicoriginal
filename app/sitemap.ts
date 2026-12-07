@@ -26,7 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((e) => e.seo.robots?.index !== "noindex" && !HIDDEN_PATHS.has(e.path) && !hiddenAr.has(e.path))
       .map((e) => ({
         url: `${SITE}${encodeURI(e.path)}`,
-        lastModified: e.modified || e.date,
+        // WordPress dates are Dubai local time without a zone; Search Console rejects a time without one
+        lastModified: (e.modified || e.date)?.replace(/(T\d{2}:\d{2}(:\d{2})?)$/, "$1+04:00"),
         priority: e.path === "/" || e.path === "/ar/" ? 1 : e.kind === "post" ? 0.6 : 0.8,
         alternates: alternates(e.path),
       }));
