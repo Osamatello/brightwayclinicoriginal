@@ -27,6 +27,25 @@ function fromAnotherSite(req: Request) {
   }
 }
 
+async function passedCaptcha(token: unknown) {
+  const secret = process.env.RECAPTCHA_SECRET_KEY?.trim();
+  if (!secret) return true;
+  if (typeof token !== "string" || !token || token.length > 4000) return false;
+  try {
+    const res = await fetch("https://www.google.com/recaptcha/api/siteverify", {
+      method: "POST",
+      body: new URLSearchParams({ secret, response: token }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const result = (await res.json()) as { success?: boolean };
+    return result.success === true;
+  } catch {
+    // Google unreachable: let the enquiry through rather than lose a patient
+    console.error("Lead form: could not reach reCAPTCHA");
+    return true;
+  }
+}
+
 export async function POST(req: Request) {
   if (fromAnotherSite(req)) return reply(403);
 
@@ -40,6 +59,9 @@ export async function POST(req: Request) {
 
   // Hidden field only bots fill in: pretend it worked and send nothing
   if (data.website) return reply(200);
+
+  // "I'm not a robot" box: checked with Google only once RECAPTCHA_SECRET_KEY is set (Vercel env var), so forms keep working without it
+  if (!(await passedCaptcha(data.captcha))) return reply(400);
 
   const text = (name: string, max: number) => (typeof data[name] === "string" ? data[name].trim().slice(0, max) : "");
   if (!text("phone", 40) || !(text("name", 120) || text("fname", 80))) return reply(400);

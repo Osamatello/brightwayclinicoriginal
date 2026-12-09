@@ -9,12 +9,13 @@ const allowIndexing = process.env.ALLOW_INDEXING === "true";
 // Add a source here before embedding anything new (e.g. a hosted hero video).
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"} https://connect.facebook.net`,
+  // www.google.com + www.gstatic.com: the "I'm not a robot" box (reCAPTCHA v2) on the enquiry forms
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"} https://connect.facebook.net https://www.google.com https://www.gstatic.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.facebook.com",
   "font-src 'self'",
   "connect-src 'self' https://www.facebook.com https://connect.facebook.net",
-  "frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com",
+  "frame-src https://www.google.com https://recaptcha.google.com https://maps.google.com https://www.youtube-nocookie.com",
   "media-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",

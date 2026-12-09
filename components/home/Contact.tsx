@@ -2,7 +2,7 @@ import { l, t } from "@/lib/i18n";
 import type { ReactNode } from "react";
 import { clinic } from "@/content/site";
 import { socialIcons } from "@/components/layout/Footer";
-import LeadFormShell from "@/components/page/LeadFormShell";
+import LeadFormShell, { LeadFormCaptcha } from "@/components/page/LeadFormShell";
 import styles from "./Contact.module.css";
 
 const icon = (d: ReactNode) => (
@@ -107,6 +107,7 @@ export default function Contact({ page = false }: { page?: boolean }) {
               <span>{icons.message}{t("Message")}</span>
               <textarea name="message" rows={2} />
             </label>
+            <LeadFormCaptcha />
             <button type="submit" className={styles.send}>{t("Send")}{" "}<span className={`rtl:-scale-x-100 ${styles.sendArrow}`}>{icons.arrow}</span>
             </button>
           </LeadFormShell>

@@ -1,6 +1,6 @@
 import { t } from "@/lib/i18n";
 import type { FormField as Field } from "@/content/forms";
-import LeadFormShell from "./LeadFormShell";
+import LeadFormShell, { LeadFormCaptcha } from "./LeadFormShell";
 
 const input = "min-h-12 w-full rounded-xl border border-line bg-cream px-4 py-3 text-brown-dark outline-none focus:border-gold focus:ring-2 focus:ring-gold/30";
 
@@ -32,6 +32,7 @@ export default function LeadForm({
           )}
         </label>
       ))}
+      <LeadFormCaptcha />
       <button type="submit" className="bg-gold-gradient min-h-13 w-full rounded-full py-4 font-bold text-white transition hover:brightness-110">
         {t(submitLabel)}
       </button>
