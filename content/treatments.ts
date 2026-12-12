@@ -121,3 +121,9 @@ export const treatmentFigures: Record<string, TreatmentFigure[]> = {
     { after: "Why is Bright Way Dental Clinic the Best for Prosthodontics", afterAr: "لماذا تُعد عيادة برايت واي لطب الأسنان الأفضل في خدمات تركيبات الأسنان", src: "/images/treatments/prosthodontics/worn-vs-restored.webp", alt: "Two full-arch dental models comparing worn, chipped and missing teeth with a complete row of restored ceramic teeth" },
   ],
 };
+
+/** Photo beside the question list on treatment pages that have one (photos not used elsewhere on the site). */
+export const faqPhotos: Record<string, { src: string; alt: string }> = {
+  "/dentalimplants-en/": { src: "/images/services/approved/dental-implants-real.webp", alt: "Dentist showing a patient a model of a dental implant between natural teeth" },
+  "/veneer-en/": { src: "/images/svc-veneers.webp", alt: "3D model of thin veneers being placed over the front teeth" },
+};

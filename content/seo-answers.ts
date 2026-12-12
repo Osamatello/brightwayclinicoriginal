@@ -117,3 +117,25 @@ export const articleSources: Record<string, Source[]> = {
 export const arabicOnlySources: Record<string, Source[]> = {
   "/ar/التقنيات-الرقمية-الحديثة-في-تبييض-الأ/": [S.nhsWhitening, S.whitening],
 };
+
+/** Questions shown on the treatment page (English; Arabic in content/ar/strings.json), also sent as FAQPage data.
+    Drafted 2026-12-06 (design/dr-hasan-review-2026-12.md); put live by Osama 2026-12-12. */
+export const treatmentFaqs: Record<string, { q: string; a: string }[]> = {
+  "/dentalimplants-en/": [
+    { q: "Am I a good candidate for dental implants?", a: "Most healthy adults with enough jawbone can have implants. Gum disease, uncontrolled diabetes or heavy smoking need to be treated or controlled first. We check your bone with a 3D scan before deciding." },
+    { q: "Does getting an implant hurt?", a: "The implant is placed under local anaesthetic, so you should not feel pain during the procedure. Mild soreness or swelling for a few days afterwards is normal and is usually managed with ordinary painkillers." },
+    { q: "How long does the whole implant treatment take?", a: "The implant usually needs about 3 to 6 months to bond with the bone before the final crown is fitted. In some cases a temporary tooth can be placed on the same day; your dentist will tell you if this suits you." },
+    { q: "Can the implant be placed right after the tooth is taken out?", a: "Sometimes. An immediate implant is possible when the bone and gum are healthy and there is no active infection. If not, the area is left to heal first." },
+    { q: "When is a bone graft needed?", a: "When the jawbone is too thin or too short to hold an implant, often after a tooth has been missing for a long time. The graft rebuilds the bone so the implant has a stable base." },
+    { q: "How long do dental implants last?", a: "With good brushing, flossing and regular check-ups, implants can last for many years, often decades. The crown on top may need replacing after some years because of normal wear." },
+    { q: "How is the cost of an implant decided?", a: "It depends on how many implants you need, whether a bone graft is needed and the type of crown, bridge or denture on top. You get a personal plan after your consultation; contact us to book it." },
+  ],
+  "/veneer-en/": [
+    { q: "What is the difference between porcelain and composite veneers?", a: "Porcelain veneers are made in a lab and usually last longer and resist stains better. Composite veneers are shaped directly on the teeth, often in one visit, cost less and are easier to repair." },
+    { q: "Do veneers damage my natural teeth?", a: "Porcelain veneers usually need a thin layer of enamel removed, which cannot be undone. Composite veneers often need little or no reshaping. Your dentist will explain what your teeth need before you decide." },
+    { q: "How long do veneers last?", a: "With good care, porcelain veneers often last 10 to 15 years and composite veneers around 5 to 7 years. Regular check-ups and not biting hard objects help them last longer." },
+    { q: "Who is not suitable for veneers?", a: "Veneers are not the first step if you have tooth decay, gum disease or very little enamel. If you grind your teeth, you may need a night guard to protect them. These are treated or planned for first." },
+    { q: "Can veneers be whitened later?", a: "No. Whitening does not change the colour of veneers, so if you want whiter teeth, whitening is done first and the veneers are matched to the new shade." },
+    { q: "How many visits do veneers take?", a: "Composite veneers can often be done in one visit. Porcelain veneers usually take 2 to 3 visits over one to two weeks: planning, preparation and fitting." },
+  ],
+};

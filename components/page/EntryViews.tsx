@@ -1,9 +1,9 @@
 import { arPathOf, enPathOf } from "@/lib/i18n-data";
-import { articleSources, arabicOnlySources, treatmentAnswers } from "@/content/seo-answers";
+import { articleSources, arabicOnlySources, treatmentAnswers, treatmentFaqs } from "@/content/seo-answers";
 import { formatDate, postsEn, readingMinutes, type Entry } from "@/lib/content";
 import { services as serviceCards } from "@/content/home";
 import { clinic } from "@/content/site";
-import { CLINIC_ID, DOCTOR_ID, JsonLd, faqFromHtml } from "@/lib/schema";
+import { CLINIC_ID, DOCTOR_ID, JsonLd, faqFromHtml, ldText } from "@/lib/schema";
 import { getLang, l, t } from "@/lib/i18n";
 import { BreadcrumbSchema } from "@/components/page/PageParts";
 import BlogGrid from "@/components/blog/BlogGrid";
@@ -13,7 +13,8 @@ import TreatmentHero from "@/components/treatment/TreatmentHero";
 import TreatmentBody from "@/components/treatment/TreatmentBody";
 import MoreTreatments from "@/components/treatment/MoreTreatments";
 import TreatmentCta from "@/components/treatment/TreatmentCta";
-import { heroImages, hideOldImages, moreTreatments, postTreatment, treatmentFigures } from "@/content/treatments";
+import Faq from "@/components/home/Faq";
+import { faqPhotos, heroImages, hideOldImages, moreTreatments, postTreatment, treatmentFigures } from "@/content/treatments";
 
 /** A treatment page. `enPath` is the English address, which all the page's photos and links are keyed by. */
 export function ServicePage({ entry, enPath }: { entry: Entry; enPath: string }) {
@@ -21,6 +22,7 @@ export function ServicePage({ entry, enPath }: { entry: Entry; enPath: string })
   const picked = moreTreatments[enPath]?.map((href) => serviceCards.find((s) => s.href === href)).filter((s) => s !== undefined);
   const others = picked?.length ? picked : serviceCards.filter((s) => s.href !== enPath).slice(0, 4);
   const qa = treatmentAnswers[enPath];
+  const faqs = treatmentFaqs[enPath];
   const schema = {
     "@context": "https://schema.org",
     "@type": "MedicalProcedure",
@@ -32,9 +34,10 @@ export function ServicePage({ entry, enPath }: { entry: Entry; enPath: string })
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <BreadcrumbSchema items={[{ name: t("Services"), path: l("/services/") }, { name: entry.title, path: entry.path }]} />
-      <FaqSchema html={entry.html} />
+      <FaqSchema html={entry.html} extra={faqs} />
       <TreatmentHero title={entry.title} intro={card?.text} image={heroImages[enPath] || card?.img || entry.featured} />
       <TreatmentBody html={entry.html} figures={treatmentFigures[enPath]} hideOldImages={hideOldImages.has(enPath)} answer={qa && (getLang() === "ar" ? qa.ar : qa.en)} sources={qa?.sources} />
+      {faqs && <Faq items={faqs} photo={faqPhotos[enPath]} />}
       <MoreTreatments services={others} total={serviceCards.length} />
       <TreatmentCta />
     </>
@@ -88,8 +91,10 @@ function withDubaiTz(date?: string) {
   return /T\d{2}:\d{2}(:\d{2})?$/.test(date) ? `${date}+04:00` : date;
 }
 
-/** FAQ markup from the article's own question headings (nothing is added on screen). */
-function FaqSchema({ html }: { html: string }) {
-  const faq = faqFromHtml(html);
-  return faq ? <JsonLd data={faq} /> : null;
+/** One FAQPage: the article's own question headings, plus the page's question list shown under the article. */
+function FaqSchema({ html, extra = [] }: { html: string; extra?: { q: string; a: string }[] }) {
+  const own = faqFromHtml(html)?.mainEntity ?? [];
+  const listed = extra.map((f) => ({ "@type": "Question" as const, name: ldText(f.q), acceptedAnswer: { "@type": "Answer" as const, text: ldText(f.a) } }));
+  const mainEntity = [...own.filter((o) => !listed.some((x) => x.name === o.name)), ...listed];
+  return mainEntity.length ? <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity }} /> : null;
 }
