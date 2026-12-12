@@ -4,6 +4,7 @@ import articlesJson from "@/content/ar/articles.json";
 import oldTextFixes from "@/content/ar/old-text-fixes.json";
 import oldEnglishFixes from "@/content/old-text-fixes-en.json";
 import seoTitleFixes from "@/content/seo-title-fixes.json";
+import seoDescriptionFixes from "@/content/seo-description-fixes.json";
 import newPostsEn from "@/content/new-posts-en.json";
 import { improveLinks } from "@/lib/article-links";
 import { AR_PATHS } from "@/content/ar/paths";
@@ -121,7 +122,8 @@ export const SHARE_IMAGES = [{ url: "/images/share-bright-way.jpg", width: 1200,
 /** Old SEO (Yoast) to Next.js metadata, so titles, descriptions and canonicals stay identical. */
 export function seoMetadata(e: Entry): Metadata {
   const noindex = e.seo.robots?.index === "noindex";
-  const description = e.seo.description || e.excerpt;
+  // descriptions rewritten for searches that showed the page but got few clicks (Search Console, 12 Dec 2026)
+  const description = (seoDescriptionFixes as Record<string, string>)[decodeURI(e.path)] ?? (e.seo.description || e.excerpt);
   const title = pageTitle(e);
   return {
     title,
